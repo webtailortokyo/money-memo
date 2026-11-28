@@ -181,7 +181,7 @@ class _MainPageState extends State<MainPage> {
 
     await showDialog(
       context: context,
-      barrierDismissible: false,
+      barrierDismissible: true, // 途中でタップすれば閉じて、次の操作に進める
       builder: (context) {
         final screenWidth = MediaQuery.of(context).size.width;
         final size = (screenWidth * 0.8 < 300) ? screenWidth * 0.8 : 300.0;

@@ -4,6 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../models/money_type.dart';
 import '../widgets/piggy_character.dart';
 
+/// 「増えた」「減った」登録時のアニメーション速度の倍率。
+/// 1.0 = v1.0.0 の長さ（増えた約1.3秒 / 減った約2.0秒）。小さいほど短い。
+/// 長さを調整するときは、この値だけを変える。
+const double kFeedbackDurationFactor = 0.5;
+
 class FeedbackAnimation extends StatefulWidget {
   final MoneyType type;
   final double size;
@@ -66,10 +71,11 @@ class _FeedbackAnimationState extends State<FeedbackAnimation> with TickerProvid
           });
         } else {
           // それ以外は通常再生 (durationをcompositionに合わせて、少し長めに待つ)
-          _lottieController.duration = composition.duration;
+          final duration = composition.duration * kFeedbackDurationFactor;
+          _lottieController.duration = duration;
           _lottieController.forward().then((_) {
              // 少し余韻を残してから閉じる
-             Future.delayed(composition.duration * 0.2, () {
+             Future.delayed(duration * 0.2, () {
                if (mounted) widget.onComplete();
              });
           });
@@ -89,7 +95,7 @@ class _FeedbackAnimationState extends State<FeedbackAnimation> with TickerProvid
     } else {
       imageWidget = TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: screenHeight, end: 0),
-        duration: const Duration(milliseconds: 720),
+        duration: Duration(milliseconds: (720 * kFeedbackDurationFactor).round()),
         curve: Curves.easeOutBack,
         builder: (context, value, child) {
           return Transform.translate(
