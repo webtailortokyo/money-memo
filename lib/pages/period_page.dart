@@ -962,7 +962,7 @@ class _PeriodPageState extends State<PeriodPage> {
           continue;
         }
 
-        final sym = e.currency ?? 'ﾂ･';
+        final sym = e.currency ?? '¥';
         final digits = e.decimalDigits ?? 0;
         final key = '$sym-$digits';
         monthlyCurrencySums.putIfAbsent(e.date.month, () => {});
