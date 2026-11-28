@@ -531,7 +531,7 @@ class _PeriodPageState extends State<PeriodPage> {
   /// 反 霑ｽ蜉・夐夊ｲｨ縺ｮ陦ｨ遉ｺ鬆・ｺ上ｒ螳夂ｾｩ・亥・ -> 繝峨Ν -> 繝ｦ繝ｼ繝ｭ・・
   List<CurrencySummary> _sortSummaries(Iterable<CurrencySummary> summaries) {
     return summaries.toList()..sort((a, b) {
-      final order = {'ﾂ･': 0, '\$': 1, '竄ｬ': 2};
+      final order = {'¥': 0, '\$': 1, '€': 2};
       final aOrder = order[a.symbol] ?? 99;
       final bOrder = order[b.symbol] ?? 99;
       return aOrder.compareTo(bOrder);
