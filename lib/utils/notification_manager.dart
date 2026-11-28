@@ -84,10 +84,10 @@ class NotificationManager {
         return; // OFFの場合はここで終了（キャンセル済み）
       }
 
-      final frequency = box.get(HiveConstants.keyPeriodicNotificationFrequency, defaultValue: 'daily') as String;
-      final hour = box.get(HiveConstants.keyPeriodicNotificationTimeHour, defaultValue: 20) as int;
-      final minute = box.get(HiveConstants.keyPeriodicNotificationTimeMinute, defaultValue: 0) as int;
-      final dayOfWeek = box.get(HiveConstants.keyPeriodicNotificationDayOfWeek, defaultValue: 1) as int; // 1: 月曜
+      final frequency = box.get(HiveConstants.keyPeriodicNotificationFrequency, defaultValue: HiveConstants.defaultNotificationFrequency) as String;
+      final hour = box.get(HiveConstants.keyPeriodicNotificationTimeHour, defaultValue: HiveConstants.defaultNotificationHour) as int;
+      final minute = box.get(HiveConstants.keyPeriodicNotificationTimeMinute, defaultValue: HiveConstants.defaultNotificationMinute) as int;
+      final dayOfWeek = box.get(HiveConstants.keyPeriodicNotificationDayOfWeek, defaultValue: HiveConstants.defaultNotificationDayOfWeek) as int; // 1: 月曜 ... 7: 日曜
       final dayOfMonth = box.get(HiveConstants.keyPeriodicNotificationDayOfMonth, defaultValue: 1) as int; // 1日
 
       final now = tz.TZDateTime.now(tz.local);

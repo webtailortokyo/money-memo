@@ -23,13 +23,13 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     super.initState();
     final box = Hive.box(HiveConstants.settingsBoxName);
     _isEnabled = box.get(HiveConstants.keyPeriodicNotificationEnabled, defaultValue: false) as bool;
-    _frequency = box.get(HiveConstants.keyPeriodicNotificationFrequency, defaultValue: 'daily') as String;
-    
-    final hour = box.get(HiveConstants.keyPeriodicNotificationTimeHour, defaultValue: 20) as int;
-    final minute = box.get(HiveConstants.keyPeriodicNotificationTimeMinute, defaultValue: 0) as int;
+    _frequency = box.get(HiveConstants.keyPeriodicNotificationFrequency, defaultValue: HiveConstants.defaultNotificationFrequency) as String;
+
+    final hour = box.get(HiveConstants.keyPeriodicNotificationTimeHour, defaultValue: HiveConstants.defaultNotificationHour) as int;
+    final minute = box.get(HiveConstants.keyPeriodicNotificationTimeMinute, defaultValue: HiveConstants.defaultNotificationMinute) as int;
     _time = TimeOfDay(hour: hour, minute: minute);
     
-    _dayOfWeek = box.get(HiveConstants.keyPeriodicNotificationDayOfWeek, defaultValue: 1) as int;
+    _dayOfWeek = box.get(HiveConstants.keyPeriodicNotificationDayOfWeek, defaultValue: HiveConstants.defaultNotificationDayOfWeek) as int;
     _dayOfMonth = box.get(HiveConstants.keyPeriodicNotificationDayOfMonth, defaultValue: 1) as int;
   }
 
