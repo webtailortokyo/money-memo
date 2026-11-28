@@ -876,19 +876,6 @@ class _PeriodPageState extends State<PeriodPage> {
     }).toList();
   }
 
-  String _getCurrencyCode(String symbol) {
-    switch (symbol) {
-      case 'ﾂ･':
-        return 'JPY';
-      case '\$':
-        return 'USD';
-      case '竄ｬ':
-        return 'EUR';
-      default:
-        return symbol;
-    }
-  }
-
   Future<void> _shareRecord(
     String periodLabel,
     List<MoneyEntry> filtered,
@@ -929,7 +916,6 @@ class _PeriodPageState extends State<PeriodPage> {
 
     final sortedSummaries = _sortSummaries(totals.values);
     for (final summary in sortedSummaries) {
-      text.writeln(_getCurrencyCode(summary.symbol));
       final isSuffix = isSuffixUnit(summary.symbol);
       final inc = formatAmount(
         summary.increase,
