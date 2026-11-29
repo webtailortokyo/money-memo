@@ -450,6 +450,7 @@ class HiveConstants {
   static const String keyThemeMode = 'themeMode';
   static const String keyOnboardingCompleted = 'onboardingCompleted';
   static const String keyCustomUnits = 'customUnits';
+  static const String keyLastUpdateCheckDate = 'lastUpdateCheckDate'; // 'yyyy-MM-dd'
 
   // Periodic notification keys
   static const String keyPeriodicNotificationEnabled = 'periodicNotificationEnabled';
