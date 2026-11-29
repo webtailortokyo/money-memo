@@ -21,9 +21,12 @@ class _SetupPageState extends State<SetupPage> {
 
   // 通知設定用のステート
   bool? _wantsNotification = true;
-  String _notificationFrequency = 'daily';
-  TimeOfDay _notificationTime = const TimeOfDay(hour: 20, minute: 0);
-  int _notificationDayOfWeek = 1; // 月曜
+  String _notificationFrequency = HiveConstants.defaultNotificationFrequency;
+  TimeOfDay _notificationTime = const TimeOfDay(
+    hour: HiveConstants.defaultNotificationHour,
+    minute: HiveConstants.defaultNotificationMinute,
+  );
+  int _notificationDayOfWeek = HiveConstants.defaultNotificationDayOfWeek;
   int _notificationDayOfMonth = 1;
 
   bool _isOtherUnitMode = false;

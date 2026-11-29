@@ -8,6 +8,7 @@ import 'app_state.dart';
 import 'constants.dart';
 import 'theme.dart';
 import 'utils/notification_manager.dart';
+import 'utils/update_notice.dart';
 
 // WorkManager logic completely removed
 
@@ -73,7 +74,14 @@ void main() async {
   });
 
   runApp(MyApp(onboardingCompleted: onboardingCompleted));
+
+  // オンボーディング中（初回起動）は更新案内を出さない
+  if (onboardingCompleted) {
+    UpdateNotice.checkAndShow(appNavigatorKey); // 待たない（失敗しても何も起きない）
+  }
 }
+
+final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
 class MyApp extends StatelessWidget {
   final bool onboardingCompleted;
@@ -89,6 +97,7 @@ class MyApp extends StatelessWidget {
           valueListenable2: languageNotifier,
           builder: (context, title, lang, child) {
             return MaterialApp(
+              navigatorKey: appNavigatorKey,
               title: title,
               debugShowCheckedModeBanner: false,
               themeMode: themeMode,

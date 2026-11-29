@@ -531,7 +531,7 @@ class _PeriodPageState extends State<PeriodPage> {
   /// 反 霑ｽ蜉・夐夊ｲｨ縺ｮ陦ｨ遉ｺ鬆・ｺ上ｒ螳夂ｾｩ・亥・ -> 繝峨Ν -> 繝ｦ繝ｼ繝ｭ・・
   List<CurrencySummary> _sortSummaries(Iterable<CurrencySummary> summaries) {
     return summaries.toList()..sort((a, b) {
-      final order = {'ﾂ･': 0, '\$': 1, '竄ｬ': 2};
+      final order = {'¥': 0, '\$': 1, '€': 2};
       final aOrder = order[a.symbol] ?? 99;
       final bOrder = order[b.symbol] ?? 99;
       return aOrder.compareTo(bOrder);
@@ -876,19 +876,6 @@ class _PeriodPageState extends State<PeriodPage> {
     }).toList();
   }
 
-  String _getCurrencyCode(String symbol) {
-    switch (symbol) {
-      case 'ﾂ･':
-        return 'JPY';
-      case '\$':
-        return 'USD';
-      case '竄ｬ':
-        return 'EUR';
-      default:
-        return symbol;
-    }
-  }
-
   Future<void> _shareRecord(
     String periodLabel,
     List<MoneyEntry> filtered,
@@ -929,7 +916,6 @@ class _PeriodPageState extends State<PeriodPage> {
 
     final sortedSummaries = _sortSummaries(totals.values);
     for (final summary in sortedSummaries) {
-      text.writeln(_getCurrencyCode(summary.symbol));
       final isSuffix = isSuffixUnit(summary.symbol);
       final inc = formatAmount(
         summary.increase,
@@ -976,7 +962,7 @@ class _PeriodPageState extends State<PeriodPage> {
           continue;
         }
 
-        final sym = e.currency ?? 'ﾂ･';
+        final sym = e.currency ?? '¥';
         final digits = e.decimalDigits ?? 0;
         final key = '$sym-$digits';
         monthlyCurrencySums.putIfAbsent(e.date.month, () => {});

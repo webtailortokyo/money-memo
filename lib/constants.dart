@@ -450,6 +450,7 @@ class HiveConstants {
   static const String keyThemeMode = 'themeMode';
   static const String keyOnboardingCompleted = 'onboardingCompleted';
   static const String keyCustomUnits = 'customUnits';
+  static const String keyLastUpdateCheckDate = 'lastUpdateCheckDate'; // 'yyyy-MM-dd'
 
   // Periodic notification keys
   static const String keyPeriodicNotificationEnabled = 'periodicNotificationEnabled';
@@ -458,6 +459,13 @@ class HiveConstants {
   static const String keyPeriodicNotificationTimeMinute = 'periodicNotificationTimeMinute';
   static const String keyPeriodicNotificationDayOfWeek = 'periodicNotificationDayOfWeek'; // 1-7
   static const String keyPeriodicNotificationDayOfMonth = 'periodicNotificationDayOfMonth'; // 1-28
+
+  // 通知の初期値（v1.0.1〜: 毎週日曜 20:00）。
+  // 保存済みの値がある既存ユーザーには影響しない（未保存のときだけ使われる）。
+  static const String defaultNotificationFrequency = 'weekly';
+  static const int defaultNotificationDayOfWeek = DateTime.sunday; // 7
+  static const int defaultNotificationHour = 20;
+  static const int defaultNotificationMinute = 0;
 }
 
 // MoneyEntryのtypeを表す文字列 (これはmodels/money_entry.dartのextensionで使うことを想定)
